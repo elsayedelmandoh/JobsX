@@ -1,0 +1,492 @@
+#:kivy 1.1.0
+WindowManager:
+    Main:
+        id: main
+        name: 'main'
+
+    Login:
+        id: login
+        name: 'login'
+    
+    Signup:
+        id: signup
+        name: 'signup'
+    
+    Home:
+        id: home
+        name: 'home'
+
+<Main>:
+    MDFloatLayout:
+        md_bg_color: 1,1,1,1 # app.theme_cls.bg_dark or bg_light
+        BoxLayout:
+            padding: 10
+            spacing: 10
+            size_hint: 1,None
+            pos_hint: {'top': 1}
+            height: 44
+            Image:
+                source: 'Imgs/bg.jpg' # app.theme_cls.bg_dark
+                # pos_hint: {'center_x': .1, 'center_y': .95}
+                size_hint: None, None
+                size: 24, 24
+            MDLabel:
+                height: 22
+                text: 'JobsX'
+                # font_size: '30sp'
+                color: rgba(0, 0, 0, 255)
+                text_size: self.width, None
+        Image:
+            source: 'Imgs/bg.jpg'
+            size_hint: .8, .8
+            pos_hint: {'center_x': .5, 'center_y': .67}
+        MDLabel:
+            text: 'H e l l o !'
+            font_style: 'H1'
+            font_size: '23sp'
+            pos_hint: {'center_y': .38}
+            halign: 'center'
+            color: rgba(34, 34, 34, 255)
+        MDLabel:
+            text: 'Best place to share your experience with others in some jobs and get money.'
+            font_style: 'H2'
+            font_size: '13sp'
+            size_hint_x: .85
+            pos_hint: {'center_x':.5 ,'center_y': .3}
+            halign: 'center'
+            color: rgba(127, 127, 127, 255)
+        Button:
+            text: 'Login'
+            size_hint: .66, .065
+            pos_hint: {'center_x': .5, 'center_y': .18}
+            background_color: 0,0,0,0
+            font_style: 'H1'
+            on_release:
+                root.manager.transition.direction = 'left'
+                root.manager.current = 'login'
+            canvas.before:
+                Color:
+                    rgb: rgba(52,0,231,255)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [5]
+            color: rgba(127,127,127,255)
+        Button:
+            text: 'Signup'
+            size_hint: .66, .065
+            pos_hint: {'center_x': .5, 'center_y': .09}
+            background_color: 0,0,0,0
+            font_style: 'H1'
+            color: rgba(52,0,231,255)
+            on_release:
+                root.manager.transition.direction = 'left'
+                root.manager.current = 'signup'
+            canvas.before:
+                Color:
+                    rgb: rgba(52,0,231,255)
+                Line:
+                    width: 1.2
+                    rounded_rectangle: self.x, self.y, self.width, self.height, 5, 5, 5, 5, 100
+
+<Login>:
+    MDFloatLayout:
+        md_bg_color: 1,1,1,1 
+        MDIconButton:
+            icon: 'arrow-left'
+            pos_hint: {'center_y': .95}
+            user_font_size: '30sp'
+            theme_text_color: 'Custom'
+            text_color: rgba(26, 24, 58, 255)
+            on_release:
+                root.manager.transition.direction = 'right'
+                root.manager.current = 'main'
+        MDLabel:
+            text: 'W e l c o m e !'
+            font_style: 'H1'
+            font_size: '26sp'
+            pos_hint: {'center_x': .6,'center_y': .85}
+            color: rgba(0, 0, 59, 255)
+        MDLabel:
+            text: 'Log in to continue'
+            font_style: 'H2'
+            font_size: '18sp'
+            pos_hint: {'center_x':.6 ,'center_y': .79}
+            color: rgba(135, 133, 193, 255)
+        MDFloatLayout:
+            size_hint: .7, .07
+            pos_hint: {'center_x': .5, 'center_y': .63}
+            TextInput:
+                hint_text: 'Email'
+                font_name: 'Roboto'
+                size_hint_y: .75
+                pos_hint: {'center_x': .43, 'center_y': .5}
+                background_color: 1,1,1,0
+                foreground_color: rgba(0, 0, 59, 255)
+                cursor_color: rgba(0, 0, 59, 255)
+                font_size: '14sp'
+                cursor_width: '2sp'
+                multiline: False
+            MDFloatLayout:
+                pos_hint: {'center_x': .45, 'center_y': 0}
+                size_hint_y: .03
+                md_bg_color: rgba(178, 178, 178, 255)
+        MDFloatLayout:
+            size_hint: .7, .07
+            pos_hint: {'center_x': .5, 'center_y': .5}
+            TextInput:
+                id: login_password
+                hint_text: 'Password'
+                font_name: 'Roboto'
+                size_hint_y: .75
+                pos_hint: {'center_x': .43, 'center_y': .5}
+                background_color: 1,1,1,0
+                foreground_color: rgba(0, 0, 59, 255)
+                cursor_color: rgba(0, 0, 59, 255)
+                font_size: '14sp'
+                cursor_width: '2sp'
+                multiline: False
+                password: True
+            MDIconButton:
+                icon: 'eye-off'
+                pos_hint: {'center_x': .9, 'center_y': .5}
+                user_font_size: '20sp'
+                theme_text_color: 'Hint'
+                text_color: rgba(178, 178, 178, 255)
+                on_release:
+                    self.icon = "eye" if self.icon == "eye-off" else "eye-off"
+                    login_password.password = False if login_password.password is True else True
+            MDFloatLayout:
+                pos_hint: {'center_x': .45, 'center_y': 0}
+                size_hint_y: .03
+                md_bg_color: rgba(178, 178, 178, 255)
+        Button:
+            text: 'Login'
+            size_hint: .66, .065
+            pos_hint: {'center_x': .5, 'center_y': .34}
+            background_color: 0,0,0,255
+            font_style: 'H1'
+            on_release:
+                root.manager.transition.direction = 'left'
+                root.manager.current = 'home'
+            canvas.before:
+                Color:
+                    rgb: rgba(52,0,231,255)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [5]
+        MDTextButton:
+            text: 'Forgot Password?'
+            pos_hint: {'center_x': .5, 'center_y': .28}
+            color: rgba(68, 78, 132, 255)
+            font_size: '12sp'
+            font_style: 'Caption'
+        MDLabel:
+            text: 'Or'
+            color: rgba(52, 0, 231, 255)
+            pos_hint: {'center_y': .22}
+            font_size: '13sp'
+            font_style: 'Overline'
+            halign: 'center'
+        MDFloatLayout:
+            md_bg_color: rgba(178, 178, 178, 255)
+            size_hint: .3, .002
+            pos_hint: {'center_x': .3, 'center_y': .218}
+        MDFloatLayout:
+            md_bg_color: rgba(178, 178, 178, 255)
+            size_hint: .3, .002
+            pos_hint: {'center_x': .7, 'center_y': .218}
+        MDLabel:
+            text: "Social Media Login"
+            font_style: 'Caption'
+            font_size: '13sp'
+            halign: 'center'
+            pos_hint: {'center_y': .16}
+            color: rgba(135, 133, 193, 255)
+        MDGridLayout:
+            cols: 3
+            size_hint: .48, .07
+            pos_hint: {'center_x': .5, 'center_y': .1}
+            Image:
+                source: 'Imgs/google.png'
+            Image:
+                source: 'Imgs/facebook.png'
+            Image:
+                source: 'Imgs/apple.png'
+        MDLabel:
+            text: "Don\'t have an account?"
+            font_name: 'Roboto'
+            font_size: '11sp'
+            pos_hint: {'center_x': .68,'center_y': .04}
+            color: rgba(135, 133, 193, 255)
+        MDTextButton:
+            text: "Signup"
+            font_name: 'Roboto'
+            font_size: '11sp'
+            pos_hint: {'center_x': .75,'center_y': .04}
+            color: rgba(52, 0, 231, 255)
+            on_release:
+                root.manager.transition.direction = 'left'
+                root.manager.current = 'signup'
+
+<Signup>:
+    MDFloatLayout:
+        md_bg_color: 1,1,1,1 
+        MDIconButton:
+            icon: 'arrow-left'
+            pos_hint: {'center_y': .95}
+            user_font_size: '30sp'
+            theme_text_color: 'Custom'
+            text_color: rgba(26, 24, 58, 255)
+            on_release:
+                root.manager.transition.direction = 'right'
+                root.manager.current = 'main'
+        MDLabel:
+            text: 'H i !'
+            font_style: 'H1'
+            font_size: '26sp'
+            pos_hint: {'center_x': .6,'center_y': .85}
+            color: rgba(0, 0, 59, 255)
+        MDLabel:
+            text: 'Create a new account'
+            font_style: 'H2'
+            font_size: '18sp'
+            pos_hint: {'center_x':.6 ,'center_y': .79}
+            color: rgba(135, 133, 193, 255)
+        MDFloatLayout:
+            size_hint: .7, .07
+            pos_hint: {'center_x': .5, 'center_y': .92}
+            TextInput:
+                hint_text: 'First Name'
+                font_name: 'Roboto'
+                size_hint_y: .75
+                pos_hint: {'center_x': .43, 'center_y': .5}
+                background_color: 1,1,1,0
+                foreground_color: rgba(0, 0, 59, 255)
+                cursor_color: rgba(0, 0, 59, 255)
+                font_size: '14sp'
+                cursor_width: '2sp'
+                multiline: False
+            MDFloatLayout:
+                pos_hint: {'center_x': .45, 'center_y': 0}
+                size_hint_y: .03
+                md_bg_color: rgba(178, 178, 178, 255)
+        MDFloatLayout:
+            size_hint: .7, .07
+            pos_hint: {'center_x': .5, 'center_y': .80}
+            TextInput:
+                hint_text: 'Last Name'
+                font_name: 'Roboto'
+                size_hint_y: .75
+                pos_hint: {'center_x': .43, 'center_y': .5}
+                background_color: 1,1,1,0
+                foreground_color: rgba(0, 0, 59, 255)
+                cursor_color: rgba(0, 0, 59, 255)
+                font_size: '14sp'
+                cursor_width: '2sp'
+                multiline: False
+            MDFloatLayout:
+                pos_hint: {'center_x': .45, 'center_y': 0}
+                size_hint_y: .03
+                md_bg_color: rgba(178, 178, 178, 255)
+        MDFloatLayout:
+            size_hint: .7, .07
+            pos_hint: {'center_x': .5, 'center_y': .68}
+            TextInput:
+                hint_text: 'Email'
+                font_name: 'Roboto'
+                size_hint_y: .75
+                pos_hint: {'center_x': .43, 'center_y': .5}
+                background_color: 1,1,1,0
+                foreground_color: rgba(0, 0, 59, 255)
+                cursor_color: rgba(0, 0, 59, 255)
+                font_size: '14sp'
+                cursor_width: '2sp'
+                multiline: False
+            MDFloatLayout:
+                pos_hint: {'center_x': .45, 'center_y': 0}
+                size_hint_y: .03
+                md_bg_color: rgba(178, 178, 178, 255)
+        MDFloatLayout:
+            size_hint: .7, .07
+            pos_hint: {'center_x': .5, 'center_y': .56}
+            TextInput:
+                id: signup_password
+                hint_text: 'Password'
+                font_name: 'Roboto'
+                size_hint_y: .75
+                pos_hint: {'center_x': .43, 'center_y': .5}
+                background_color: 1,1,1,0
+                foreground_color: rgba(0, 0, 59, 255)
+                cursor_color: rgba(0, 0, 59, 255)
+                font_size: '14sp'
+                cursor_width: '2sp'
+                multiline: False
+                password: True
+            MDIconButton:
+                icon: 'eye-off'
+                pos_hint: {'center_x': .9, 'center_y': .5}
+                user_font_size: '20sp'
+                theme_text_color: 'Hint'
+                text_color: rgba(178, 178, 178, 255)
+                on_release:
+                    self.icon = "eye" if self.icon == "eye-off" else "eye-off"
+                    signup_password.password = False if signup_password.password is True else True
+            MDFloatLayout:
+                pos_hint: {'center_x': .45, 'center_y': 0}
+                size_hint_y: .03
+                md_bg_color: rgba(178, 178, 178, 255)
+        MDFloatLayout:
+            size_hint: .7, .07
+            pos_hint: {'center_x': .5, 'center_y': .44}
+            TextInput:
+                id: signup_confirm_password
+                hint_text: 'Confirm Password'
+                font_name: 'Roboto'
+                size_hint_y: .75
+                pos_hint: {'center_x': .43, 'center_y': .5}
+                background_color: 1,1,1,0
+                foreground_color: rgba(0, 0, 59, 255)
+                cursor_color: rgba(0, 0, 59, 255)
+                font_size: '14sp'
+                cursor_width: '2sp'
+                multiline: False
+                password: True
+            MDIconButton:
+                icon: 'eye-off'
+                pos_hint: {'center_x': .9, 'center_y': .5}
+                user_font_size: '20sp'
+                theme_text_color: 'Hint'
+                text_color: rgba(178, 178, 178, 255)
+                on_release:
+                    self.icon = "eye" if self.icon == "eye-off" else "eye-off"
+                    signup_confirm_password.password = False if signup_confirm_password.password is True else True
+            MDFloatLayout:
+                pos_hint: {'center_x': .45, 'center_y': 0}
+                size_hint_y: .03
+                md_bg_color: rgba(178, 178, 178, 255)
+        Button:
+            text: 'Singup'
+            size_hint: .66, .065
+            pos_hint: {'center_x': .5, 'center_y': .3}
+            background_color: 0,0,0,255
+            font_style: 'H1'
+            on_release:
+                root.manager.transition.direction = 'left'
+                root.manager.current = 'home'
+            canvas.before:
+                Color:
+                    rgb: rgba(52,0,231,255)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [5]
+        MDLabel:
+            text: 'Or'
+            color: rgba(52, 0, 231, 255)
+            pos_hint: {'center_y': .22}
+            font_size: '13sp'
+            font_style: 'Overline'
+            halign: 'center'
+        MDFloatLayout:
+            md_bg_color: rgba(178, 178, 178, 255)
+            size_hint: .3, .002
+            pos_hint: {'center_x': .3, 'center_y': .218}
+        MDFloatLayout:
+            md_bg_color: rgba(178, 178, 178, 255)
+            size_hint: .3, .002
+            pos_hint: {'center_x': .7, 'center_y': .218}
+        MDLabel:
+            text: "Social Media Login"
+            font_style: 'Caption'
+            font_size: '13sp'
+            halign: 'center'
+            pos_hint: {'center_y': .16}
+            color: rgba(135, 133, 193, 255)
+        MDGridLayout:
+            cols: 3
+            size_hint: .48, .07
+            pos_hint: {'center_x': .5, 'center_y': .1}
+            Image:
+                source: 'Imgs/google.png'
+            Image:
+                source: 'Imgs/facebook.png'
+            Image:
+                source: 'Imgs/apple.png'
+        MDLabel:
+            text: "Already have an account?"
+            font_name: 'Roboto'
+            font_size: '11sp'
+            pos_hint: {'center_x': .68,'center_y': .04}
+            color: rgba(135, 133, 193, 255)
+        MDTextButton:
+            text: "Login"
+            font_name: 'Roboto'
+            font_size: '11sp'
+            pos_hint: {'center_x': .79,'center_y': .04}
+            color: rgba(52, 0, 231, 255)
+            on_release:
+                root.manager.transition.direction = 'left'
+                root.manager.current = 'login'
+
+<Home>:
+    name: 'home'
+    MDScreen:
+        MDNavigationLayout:
+            ScreenManager:
+                MDScreen:
+                    MDBoxLayout:
+                        orientation: 'vertical'
+                        MDTopAppBar:
+                            title: 'Home'
+                            opposite_colors: True # to the color opposite to the main theme.
+                            left_action_items: [['menu', lambda x: nav_drawer.set_state("open")]]
+                            elevation: 10
+                            md_bg_color: rgba(52, 0, 231, 255)
+                        Widget:
+            MDNavigationDrawer:
+                id: nav_drawer
+                BoxLayout:
+                    orientation: 'vertical'
+                    spacing: '8dp'
+                    padding: '8dp'
+                    Image:
+                        source: 'Imgs/bg.jpg'
+                        size_hint: None, None
+                        size: '56dp', '56dp'
+                    MDLabel:
+                        text: "First name + Second name"
+                        font_style: 'Subtitle1'
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                    MDLabel:
+                        text: "Create 5 stars for worker Evaluation"
+                        font_style: 'Caption'
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                    ScrollView:
+                        MDList:
+                            OneLineIconListItem:
+                                text: "Home"
+                                IconLeftWidget:
+                                    icon: 'home'
+                            OneLineIconListItem:
+                                text: "Profile"
+                                IconLeftWidget:
+                                    icon: 'account'
+                            OneLineIconListItem:
+                                text: "Settings"
+                                IconLeftWidget:
+                                    icon: 'cog'
+                            OneLineIconListItem:
+                                text: "Help"
+                                IconLeftWidget:
+                                    icon: 'help-circle'
+                            OneLineIconListItem:
+                                text: "Logout"
+                                IconLeftWidget:
+                                    icon: 'logout'
+                                    on_release:
+                                        root.manager.transition.direction = 'right'
+                                        root.manager.current = 'login'
