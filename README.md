@@ -10,7 +10,8 @@ A KivyMD phone-sized app for a job board, with a socket server for sign-up and l
 | `main.kv` | The Kivy language layout for those four screens |
 | `socket_client.py` | Client side of the login/sign-up exchange |
 | `socket_server.py` | Threaded server on `127.0.0.1:4444` that reads a JSON payload and branches on the `Phone` field |
-| `data/` | Photos used by the app |
+| `Designs/` | Screen designs (`imgs/`), the UI diagram PDF and a short notes file |
+| `data/` | Photos and screenshots used while building the app |
 | `Imgs/` | Background and UI images |
 
 ## Running the app
